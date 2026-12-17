@@ -67,19 +67,20 @@
   function initChapter() {
     const chapterHero = document.querySelector('.page-hero');
     if (!chapterHero || !desktop.matches || chapterHero.dataset.heroOwner === 'aesthetics') return;
+    const existingHeading = chapterHero.querySelector('.chapter-heading');
     const chapters = {
       history: ['壹', '历史溯源', '帝王年表 · 王朝兴衰'],
       treasures: ['贰', '瑰宝重器', '唐三彩 · 金银器 · 千年遗珍'],
-      art: ['叁', '翰墨丹青', '传世名画 · 敦煌壁画 · 笔墨千秋'],
       aesthetics: ['肆', '唐风美学', '织锦歌舞 · 盛唐风华']
     };
     const chapter = chapters[page];
-    if (!chapter) return;
+    if (!chapter && !existingHeading) return;
     const backdrop = chapterHero.querySelector('.chapter-backdrop') || document.createElement('div');
     backdrop.className = 'chapter-backdrop';
     backdrop.setAttribute('aria-hidden', 'true');
     chapterHero.appendChild(backdrop);
     if (!chapterHero.querySelector('.hero-atmosphere')) addAtmosphere(chapterHero);
+    if (existingHeading) return;
     const heading = document.createElement('div');
     heading.className = 'chapter-heading';
     const number = document.createElement('span');

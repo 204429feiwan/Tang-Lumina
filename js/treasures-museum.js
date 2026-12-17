@@ -25,7 +25,7 @@ const ENABLE_DIGITAL_MUSEUM = true;
     appendMasterpieceArtifacts(artifacts);
     if (!artifacts.length) return;
 
-    buildEntrance();
+    bindEntrance();
     var museum = buildMuseumJourney(artifacts, sourceContainer, sourceSection);
     buildViewer(artifacts, museum);
     setupReveal(museum.journey);
@@ -107,26 +107,8 @@ const ENABLE_DIGITAL_MUSEUM = true;
     });
   }
 
-  function buildEntrance() {
-    var hero = document.querySelector('.page-hero');
-    if (!hero) return;
-
-    hero.id = 'museumEntrance';
-    var entry = document.createElement('div');
-    entry.className = 'museum-entry';
-    entry.innerHTML =
-      '<div class="museum-entry-dust" aria-hidden="true"></div>' +
-      '<div class="museum-entry-copy">' +
-        '<p class="museum-entry-kicker">DIGITAL EXHIBITION · 大唐器物馆</p>' +
-        '<h1>大唐遗珍</h1>' +
-        '<p class="museum-entry-subtitle">一器一世界 · 一物见盛唐</p>' +
-        '<p class="museum-entry-note">每一件文物，都是盛唐文明的见证者</p>' +
-        '<button class="museum-entry-scroll" type="button">向下探索馆藏</button>' +
-      '</div>' +
-      '<div class="museum-entry-seal" aria-hidden="true"><span>盛唐<br>雅粹</span></div>';
-
-    hero.appendChild(entry);
-    entry.querySelector('.museum-entry-scroll').addEventListener('click', function () {
+  function bindEntrance() {
+    document.querySelector('.museum-entry-scroll')?.addEventListener('click', function () {
       var firstHall = document.getElementById('museumHighlights');
       if (firstHall) firstHall.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

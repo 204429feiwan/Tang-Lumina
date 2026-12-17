@@ -1,0 +1,82 @@
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .tang-shell-nav {
+    view-transition-name: tang-chapter-nav;
+  }
+}
+
+.tang-weave-edge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--tang-weave-width);
+  height: 100%;
+  pointer-events: none;
+  view-transition-name: tang-weave-edge;
+}
+
+html.tang-weave-return .home-scroll-opening {
+  display: none;
+}
+
+html.tang-weave-return body.home-opening-complete :is(
+  .hero-title-bar, .navbar, .carousel-indicators, .carousel-control-prev,
+  .carousel-control-next, .music-widget, .golden-birds, .home-scroll-cue
+) {
+  animation: none;
+}
+
+html.tang-weave-active {
+  --tang-weave-duration: 1000ms;
+  --tang-weave-ease: cubic-bezier(.35, .08, .65, .92);
+}
+
+html.tang-weave-active::view-transition-group(root),
+html.tang-weave-active::view-transition-group(tang-chapter-nav),
+html.tang-weave-active::view-transition-old(root),
+html.tang-weave-active::view-transition-new(root),
+html.tang-weave-active::view-transition-new(tang-weave-edge) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.tang-weave-active::view-transition-group(tang-chapter-nav) {
+  z-index: 2;
+}
+
+html.tang-weave-active::view-transition-old(tang-chapter-nav) {
+  animation: tang-weave-nav-in 180ms ease reverse both;
+  mix-blend-mode: normal;
+}
+
+html.tang-weave-active::view-transition-new(tang-chapter-nav) {
+  animation: tang-weave-nav-in 180ms ease both;
+  mix-blend-mode: normal;
+}
+
+html.tang-weave-active::view-transition-new(root) {
+  animation: tang-weave-reveal var(--tang-weave-duration) var(--tang-weave-ease) both;
+}
+
+html.tang-weave-active::view-transition-group(tang-weave-edge) {
+  z-index: 1;
+  animation: tang-weave-travel var(--tang-weave-duration) var(--tang-weave-ease) both;
+}
+
+@keyframes tang-weave-reveal {
+  from { clip-path: var(--tang-weave-clip-start); }
+  to { clip-path: var(--tang-weave-clip-end); }
+}
+
+@keyframes tang-weave-travel {
+  from { transform: translateX(var(--tang-weave-start)); }
+  to { transform: translateX(var(--tang-weave-end)); }
+}
+
+@keyframes tang-weave-nav-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

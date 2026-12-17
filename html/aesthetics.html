@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=20260919b">
   <link rel="stylesheet" href="../css/aesthetics-v2.css?v=20261013-hero-stable">
-  <link rel="stylesheet" href="../css/weave-fashion.css">
+  <link rel="stylesheet" href="../css/weave-fashion.css?v=autumn-wall-height">
   <link rel="stylesheet" href="../css/motif-prelude.css">
   <link rel="stylesheet" href="../css/dance-theatre.css">
   <link rel="stylesheet" href="../css/palace-lantern.css?v=shadow1">
@@ -352,6 +352,8 @@
   </style>
   <link rel="stylesheet" href="../css/backgrounds.css">
   <link rel="stylesheet" href="../css/exhibition.css?v=20261013-hero-stable">
+  <link rel="stylesheet" href="../css/chapter-transition.css?v=chapter-styles1">
+  <script src="../js/chapter-transition.js?v=chapter-styles1"></script>
   <link rel="stylesheet" href="../css/chapter-effects.css">
   <script src="../js/exhibition.js?v=20261013-hero-stable" defer></script>
   <script src="../js/chapter-effects.js" defer></script>
@@ -402,47 +404,49 @@
   </div>
 </section>
 
-<!-- BROCADE - 织锦华章 · 铜镜服饰舞台 -->
+<!-- BROCADE - 织锦华章 -->
 <section class="brocade-section weave-fashion" id="brocadeSection" aria-labelledby="weaveFashionTitle">
-  <div class="weave-fashion__mist" aria-hidden="true"></div>
   <div class="weave-fashion__shell">
     <header class="weave-fashion__heading">
-      <p class="weave-fashion__eyebrow">BROCADE OF THE GRAND TANG · 01—06</p>
-      <h2 id="weaveFashionTitle">织锦华章</h2>
-      <p>衣载盛世，锦见万方。以六式华服，照见唐锦在宫廷、丝路与日常风雅间的流转。</p>
-    </header>
-
-    <div class="weave-fashion__stage" id="weaveFashionStage">
-      <div class="bronze-mirror" id="weaveFashionMirror" aria-live="polite">
-        <div class="bronze-mirror__halo" aria-hidden="true"></div>
-        <div class="bronze-mirror__rim" aria-hidden="true"><span></span></div>
-        <div class="bronze-mirror__surface">
-          <div class="bronze-mirror__ripple" id="weaveFashionRipple" aria-hidden="true"></div>
-          <div class="bronze-mirror__beam" aria-hidden="true"></div>
-          <img class="bronze-mirror__figure" id="weaveFashionFigure" alt="宫宴贵女全身服饰展示">
-          <div class="bronze-mirror__stand" aria-hidden="true"></div>
-        </div>
+      <div>
+        <p class="weave-fashion__kicker">唐风衣冠</p>
+        <h2 id="weaveFashionTitle">织锦华章</h2>
       </div>
-
-      <article class="weave-fashion__info" id="weaveFashionInfo">
-        <div class="weave-fashion__index"><span id="weaveFashionIndex">03</span><i></i><small>六式华服</small></div>
-        <p class="weave-fashion__role" id="weaveFashionRole">宫宴华仪</p>
-        <h3 id="weaveFashionName">宫宴贵女</h3>
-        <p class="weave-fashion__verse" id="weaveFashionVerse">云想衣裳花想容，春风拂槛露华浓。</p>
-        <p class="weave-fashion__copy" id="weaveFashionCopy"></p>
-        <dl class="weave-fashion__details">
-          <div><dt>形制</dt><dd id="weaveFashionSilhouette"></dd></div>
-          <div><dt>纹色</dt><dd id="weaveFashionPalette"></dd></div>
-          <div><dt>风尚</dt><dd id="weaveFashionCulture"></dd></div>
-        </dl>
-        <figure class="weave-fashion__pattern">
-          <img id="weaveFashionPattern" alt="宫宴贵女对应织锦纹样">
-          <figcaption><span>织锦纹样</span><strong id="weaveFashionPatternName"></strong><em>局部纹理档案</em></figcaption>
-        </figure>
-      </article>
+      <p id="weaveFashionHint">女装四套 · 男装三套。移过衣袍看正面，点击查看细节。</p>
+    </header>
+    <div class="weave-fashion__rack">
+      <div class="weave-fashion__rod" aria-hidden="true"></div>
+      <div class="weave-fashion__garments" id="weaveFashionRack" role="group" aria-label="七套唐风华服" aria-describedby="weaveFashionHint"></div>
     </div>
+    <noscript><p>启用 JavaScript 即可使用衣架交互。</p></noscript>
 
-    <nav class="weave-fashion__nav" id="weaveFashionNav" aria-label="盛唐服饰人物选择"></nav>
+    <dialog class="weave-fashion__dialog" id="weaveFashionDetail" aria-labelledby="weaveFashionName">
+      <div class="weave-fashion__detail">
+        <div class="weave-fashion__study">
+          <img id="weaveFashionFigure" alt="" draggable="false">
+        </div>
+        <div class="weave-fashion__info">
+          <p class="weave-fashion__role" id="weaveFashionRole"></p>
+          <h3 id="weaveFashionName" aria-live="polite"></h3>
+          <p class="weave-fashion__verse" id="weaveFashionVerse"></p>
+          <p class="weave-fashion__copy" id="weaveFashionCopy"></p>
+          <dl class="weave-fashion__facts">
+            <div><dt>形制</dt><dd id="weaveFashionSilhouette"></dd></div>
+            <div><dt>纹色</dt><dd id="weaveFashionPalette"></dd></div>
+            <div><dt>风尚</dt><dd id="weaveFashionCulture"></dd></div>
+          </dl>
+          <p class="weave-fashion__design-note">服饰图为唐风设计示意。</p>
+          <div class="weave-fashion__steps">
+            <button id="weaveFashionPrev" type="button" aria-label="上一套华服">←</button>
+            <span id="weaveFashionCount"></span>
+            <button id="weaveFashionNext" type="button" aria-label="下一套华服">→</button>
+          </div>
+        </div>
+        <form method="dialog" class="weave-fashion__close">
+          <button type="submit" aria-label="关闭并返回衣架" autofocus>×</button>
+        </form>
+      </div>
+    </dialog>
   </div>
 </section>
 

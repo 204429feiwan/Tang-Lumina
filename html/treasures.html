@@ -379,12 +379,14 @@
   </style>
   <link rel="stylesheet" href="../css/backgrounds.css">
   <link rel="stylesheet" href="../css/exhibition.css?v=20261013-hero-stable">
+  <link rel="stylesheet" href="../css/chapter-transition.css?v=chapter-styles1">
+  <script src="../js/chapter-transition.js?v=chapter-styles1"></script>
   <link rel="stylesheet" href="../css/chapter-effects.css">
   <link rel="stylesheet" href="../css/treasures-museum.css?v=20261013-hero-stable">
   <link rel="stylesheet" href="../css/masterpieces-strip.css">
   <script src="../js/exhibition.js?v=20261013-hero-stable" defer></script>
   <script src="../js/chapter-effects.js" defer></script>
-  <script src="../js/treasures-museum.js" defer></script>
+  <script src="../js/treasures-museum.js?v=chapter-heading1" defer></script>
   <script src="../js/masterpieces-strip.js" defer></script>
 <style id="treasureCompassTheme">
   /* 罗盘展区沿用本页数字博物馆的黑褐、古金与器物氛围。 */
@@ -454,7 +456,21 @@
   </div>
 </nav>
 
-<div class="page-hero" style="background-color: #0a0806;"><div class="chapter-backdrop" aria-hidden="true"></div><div class="hero-atmosphere" aria-hidden="true"></div></div>
+<div class="page-hero" id="museumEntrance" style="background-color: #0a0806;">
+  <div class="chapter-backdrop" aria-hidden="true"></div>
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <div class="museum-entry">
+    <div class="museum-entry-dust" aria-hidden="true"></div>
+    <div class="museum-entry-copy">
+      <p class="museum-entry-kicker">DIGITAL EXHIBITION · 大唐器物馆</p>
+      <h1>大唐遗珍</h1>
+      <p class="museum-entry-subtitle">一器一世界 · 一物见盛唐</p>
+      <p class="museum-entry-note">每一件文物，都是盛唐文明的见证者</p>
+      <button class="museum-entry-scroll" type="button">向下探索馆藏</button>
+    </div>
+    <div class="museum-entry-seal" aria-hidden="true"><span>盛唐<br>雅粹</span></div>
+  </div>
+</div>
 
 <section class="museum-section">
   <div class="container">
